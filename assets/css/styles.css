@@ -606,3 +606,6 @@ html.lb-lock, html.lb-lock body { overflow: hidden; }
   .lb-prev { left: calc(50% - 56px); } .lb-next { left: calc(50% + 12px); }
 }
 @media (prefers-reduced-motion: reduce) { .lightbox { animation: none; } .shot.zoomable { transition: none; } }
+
+/* Black border for screens whose background blends into the page */
+.shots-bordered .shot:has(img) { border: 1px solid var(--ink); }
