@@ -554,3 +554,6 @@ html[lang="es"] [lang="en"]:not(html) { display: none !important; }
 }
 
 .cs-block > .wrap > .label { margin-bottom: 20px; }
+
+/* Two light sections in a row: don't double the spacing */
+.section:not(.dark) + .section:not(.dark) { padding-top: 0; }
