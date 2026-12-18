@@ -673,7 +673,7 @@ html.lb-lock, html.lb-lock body { overflow: hidden; }
 .lightbox.lb-wide .lb-img { max-width: none; width: auto; height: calc(100dvh - 180px); max-height: none; flex: none; }
 .lightbox.lb-wide .lb-cap { position: sticky; left: 0; align-self: center; }
 @media (max-width: 767px) {
-  .lightbox.lb-wide .lb-stage { justify-content: flex-start; align-items: center; padding: 72px 0 96px; }
+  .lightbox.lb-wide .lb-stage { justify-content: center; align-items: flex-start; padding: 72px 0 96px; }
   .lightbox.lb-wide .lb-img { height: min(62dvh, 520px); border-radius: 0; }
   .lightbox.lb-wide .lb-cap { padding: 0 20px; }
   /* Wide image on the page: swipeable strip at a readable height */
