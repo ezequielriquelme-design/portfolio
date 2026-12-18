@@ -123,6 +123,7 @@
       img.alt = src.getAttribute("alt") || "";
       var ratio = (src.naturalWidth || src.width) / (src.naturalHeight || src.height || 1);
       box.classList.toggle("lb-wide", ratio > 2.2);
+      box.classList.toggle("lb-phone", ratio < 0.7);
       var stage = box.querySelector(".lb-stage"); stage.scrollLeft = 0;
       cap.textContent = img.alt;
       count.textContent = list.length > 1 ? (i + 1) + " / " + list.length : "";
