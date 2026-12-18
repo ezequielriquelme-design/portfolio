@@ -130,21 +130,34 @@ html[lang="es"] [lang="en"]:not(html) { display: none !important; }
 .lang-toggle svg { width: 12px; height: 12px; transition: transform .2s; }
 .lang-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
 .lang-menu {
-  position: absolute; right: 0; top: calc(100% + 8px);
-  min-width: 134px;
-  padding: 6px 0;
+  position: absolute; right: 0; top: calc(100% + 10px); z-index: 50;
+  width: 200px; padding: 16px;
   background: #fff;
   border: 1px solid var(--line);
-  border-radius: 12px;
-  box-shadow: 0 8px 24px rgba(0,0,0,.06);
+  border-radius: 14px;
+  box-shadow: 0 16px 40px rgba(0,0,0,.10);
+  animation: lb-in .15s ease;
 }
+.lang-menu::before {
+  content: "Language"; display: block; margin: 0 0 12px;
+  font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--gray);
+}
+html[lang="es"] .lang-menu::before { content: "Idioma"; }
 .lang-menu[hidden] { display: none; }
 .lang-menu button {
   display: block; width: 100%; text-align: left;
-  padding: 10px 16px; font-size: 13px; color: var(--ink);
+  padding: 10px 12px; margin: 0;
+  border: 0; border-top: 1px solid var(--line); background: none;
+  font: inherit; font-size: 14px; letter-spacing: normal; color: var(--ink); cursor: pointer;
 }
-.lang-menu button:hover { background: var(--bg); }
-.lang-menu button[aria-checked="true"] { color: #2463eb; }
+.lang-menu button:hover, .lang-menu button:focus-visible { background: var(--panel); outline: none; }
+.lang-menu button[aria-checked="true"] {
+  border-top: 0; border-radius: 8px; margin-bottom: 6px;
+  background: var(--ink); color: #fff;
+}
+.lang-menu button[aria-checked="true"]::after { content: "✓"; float: right; }
+.lang-menu button[aria-checked="true"] + button, .lang-menu button:first-child { border-top: 0; }
+.lang-menu button[aria-checked="true"]:last-child { margin: 6px 0 0; }
 
 .menu-btn { display: none; width: 24px; height: 24px; position: relative; }
 .menu-btn span {
