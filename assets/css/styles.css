@@ -85,7 +85,7 @@ html[lang="es"] [lang="en"]:not(html) { display: none !important; }
   justify-content: space-between;
   max-width: calc(1440px);
   margin: 0 auto;
-  padding: 18px var(--nav-pad);
+  padding: 18px var(--pad);
   min-height: 72px;
 }
 .brand {
@@ -125,7 +125,7 @@ html[lang="es"] [lang="en"]:not(html) { display: none !important; }
 .lang { position: relative; }
 .lang-toggle {
   display: inline-flex; align-items: center; gap: 6px;
-  font-size: 12px; letter-spacing: 0.08em; padding: 8px 4px;
+  font-size: 12px; letter-spacing: 0.08em; padding: 8px 0 8px 4px;
 }
 .lang-toggle svg { width: 12px; height: 12px; transition: transform .2s; }
 .lang-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
@@ -199,7 +199,7 @@ html[lang="es"] .lang-menu::before { content: "Idioma"; }
   max-width: 1440px;
   margin: 0 auto;
   min-height: 700px;
-  padding: 220px var(--pad) 48px;
+  padding: 188px var(--pad) 48px;
   display: flex; flex-direction: column; justify-content: space-between;
 }
 .hero h1 {
@@ -230,7 +230,7 @@ html[lang="es"] .lang-menu::before { content: "Idioma"; }
 .hero-bottom p { margin: 0; }
 .hero-avail { padding-left: 45px; }
 .hero-role { margin-bottom: 24px; }
-.hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
+.hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 72px; }
 .btn {
   display: inline-flex; align-items: center; gap: 10px;
   padding: 14px 24px; border-radius: 999px;

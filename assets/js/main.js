@@ -227,4 +227,18 @@
     window.addEventListener("resize", function () { if (!pop.hidden) place(); });
     window.addEventListener("scroll", function () { if (!pop.hidden) place(); }, { passive: true });
   })();
+  // Home hero: grey panel starts halfway between "Ezequiel" and "Riquelme"
+  (function () {
+    var panel = document.querySelector(".hero-panel"), a = document.querySelector(".hn-1"), b = document.querySelector(".hn-2");
+    if (!panel || !a || !b) return;
+    function fit() {
+      if (window.innerWidth <= 767 || a.getBoundingClientRect().top !== b.getBoundingClientRect().top) { panel.style.left = ""; panel.style.width = ""; return; }
+      var hero = panel.parentNode.getBoundingClientRect();
+      var mid = (a.getBoundingClientRect().right + b.getBoundingClientRect().left) / 2 - hero.left;
+      panel.style.left = Math.round(mid) + "px"; panel.style.width = "auto";
+    }
+    fit();
+    window.addEventListener("resize", fit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  })();
 })();
