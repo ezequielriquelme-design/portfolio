@@ -504,6 +504,8 @@ html[lang="es"] [lang="en"]:not(html) { display: none !important; }
 .ba figure { margin: 0; }
 .ba figcaption { margin-bottom: 14px; }
 .ba .shot { aspect-ratio: 16 / 10; }
+.ba .shot:has(img) { aspect-ratio: auto; height: auto; }
+.ba .shot img { height: auto; display: block; }
 .result-p { max-width: 520px; color: var(--gray); font-size: 14px; line-height: 1.6; }
 .result-p.solo { margin-top: 40px; }
 .next {
