@@ -178,4 +178,53 @@
       if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
     });
   })();
+  // Contact popover for mailto links (mailto alone does nothing without a mail app set up)
+  (function () {
+    var links = document.querySelectorAll('a[href^="mailto:"]');
+    if (!links.length) return;
+    var EMAIL = links[0].getAttribute("href").replace("mailto:", "").split("?")[0];
+    var L = {
+      en: { title: "Get in touch", copy: "Copy email", copied: "Copied ✓", gmail: "Open in Gmail", app: "Open email app", li: "LinkedIn" },
+      es: { title: "Contacto", copy: "Copiar email", copied: "Copiado ✓", gmail: "Abrir en Gmail", app: "Abrir app de correo", li: "LinkedIn" }
+    };
+    function l(k) { return (L[root.getAttribute("lang")] || L.en)[k]; }
+    var pop = document.createElement("div");
+    pop.className = "contact-pop"; pop.hidden = true;
+    pop.setAttribute("role", "dialog");
+    document.body.appendChild(pop);
+    var anchor = null;
+    function render() {
+      pop.setAttribute("aria-label", l("title"));
+      pop.innerHTML =
+        '<p class="cp-label">' + l("title") + '</p>' +
+        '<p class="cp-email">' + EMAIL + '</p>' +
+        '<button type="button" class="cp-item cp-copy">' + l("copy") + '</button>' +
+        '<a class="cp-item" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(EMAIL) + '">' + l("gmail") + ' ↗</a>' +
+        '<a class="cp-item" href="mailto:' + EMAIL + '">' + l("app") + '</a>' +
+        '<a class="cp-item" target="_blank" rel="noopener" href="https://www.linkedin.com/in/ezequielriquelme">' + l("li") + ' ↗</a>';
+      pop.querySelector(".cp-copy").addEventListener("click", function (e) {
+        var b = e.currentTarget;
+        function done() { b.textContent = l("copied"); setTimeout(function () { b.textContent = l("copy"); }, 1800); }
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(EMAIL).then(done, fallback); else fallback();
+        function fallback() { var ta = document.createElement("textarea"); ta.value = EMAIL; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); done(); } catch (x) {} ta.remove(); }
+      });
+    }
+    function place() {
+      var r = anchor.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
+      var left = Math.min(Math.max(12, r.right - w), window.innerWidth - w - 12);
+      var top = r.bottom + 10;
+      if (top + h > window.innerHeight - 12) top = Math.max(12, r.top - h - 10);
+      pop.style.left = left + "px"; pop.style.top = top + "px";
+    }
+    function open(a) { anchor = a; render(); pop.hidden = false; place(); var f = pop.querySelector(".cp-copy"); if (f) f.focus(); }
+    function close() { if (pop.hidden) return; pop.hidden = true; if (anchor) anchor.focus(); }
+    links.forEach(function (a) {
+      a.setAttribute("aria-haspopup", "dialog");
+      a.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); if (!pop.hidden && anchor === a) close(); else open(a); });
+    });
+    document.addEventListener("click", function (e) { if (!pop.contains(e.target)) close(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+    window.addEventListener("resize", function () { if (!pop.hidden) place(); });
+    window.addEventListener("scroll", function () { if (!pop.hidden) place(); }, { passive: true });
+  })();
 })();
