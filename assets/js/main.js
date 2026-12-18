@@ -77,4 +77,105 @@
       });
     });
   }
+  // Lightbox for case-study screens (any .shot that contains an image)
+  (function () {
+    var T = {
+      en: { open: "Enlarge image", close: "Close", prev: "Previous image", next: "Next image", dialog: "Image viewer" },
+      es: { open: "Ampliar imagen", close: "Cerrar", prev: "Imagen anterior", next: "Imagen siguiente", dialog: "Visor de imágenes" }
+    };
+    function t(k) { return (T[root.getAttribute("lang")] || T.en)[k]; }
+    function items() { return Array.prototype.slice.call(document.querySelectorAll(".shot img")); }
+    if (!items().length) return;
+
+    var box = document.createElement("div");
+    box.className = "lightbox";
+    box.hidden = true;
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-modal", "true");
+    box.innerHTML =
+      '<button class="lb-btn lb-close" type="button">&#x2715;</button>' +
+      '<button class="lb-btn lb-prev" type="button">&#x2190;</button>' +
+      '<figure class="lb-stage"><img class="lb-img" alt=""><figcaption class="lb-cap"></figcaption></figure>' +
+      '<button class="lb-btn lb-next" type="button">&#x2192;</button>' +
+      '<p class="lb-count" aria-live="polite"></p>';
+    document.body.appendChild(box);
+
+    var img = box.querySelector(".lb-img"), cap = box.querySelector(".lb-cap"), count = box.querySelector(".lb-count");
+    var bClose = box.querySelector(".lb-close"), bPrev = box.querySelector(".lb-prev"), bNext = box.querySelector(".lb-next");
+    var list = [], i = 0, lastFocus = null;
+
+    function labels() {
+      box.setAttribute("aria-label", t("dialog"));
+      bClose.setAttribute("aria-label", t("close"));
+      bPrev.setAttribute("aria-label", t("prev"));
+      bNext.setAttribute("aria-label", t("next"));
+      items().forEach(function (el) {
+        var w = el.parentNode;
+        w.classList.add("zoomable");
+        w.setAttribute("tabindex", "0");
+        w.setAttribute("role", "button");
+        w.setAttribute("aria-label", t("open") + ": " + (el.getAttribute("alt") || ""));
+      });
+    }
+    function show() {
+      var src = list[i];
+      img.src = src.currentSrc || src.src;
+      img.alt = src.getAttribute("alt") || "";
+      cap.textContent = img.alt;
+      count.textContent = list.length > 1 ? (i + 1) + " / " + list.length : "";
+      bPrev.hidden = bNext.hidden = list.length < 2;
+    }
+    function open(el) {
+      list = items(); i = Math.max(0, list.indexOf(el));
+      lastFocus = document.activeElement;
+      labels(); show();
+      box.hidden = false;
+      document.documentElement.classList.add("lb-lock");
+      bClose.focus();
+    }
+    function close() {
+      box.hidden = true;
+      document.documentElement.classList.remove("lb-lock");
+      img.removeAttribute("src");
+      if (lastFocus) lastFocus.focus();
+    }
+    function step(d) { i = (i + d + list.length) % list.length; show(); }
+
+    labels();
+    document.querySelectorAll(".lang-menu button").forEach(function (b) { b.addEventListener("click", labels); });
+
+    document.addEventListener("click", function (e) {
+      var w = e.target.closest && e.target.closest(".shot.zoomable");
+      if (w && !box.contains(w)) open(w.querySelector("img"));
+    });
+    document.addEventListener("keydown", function (e) {
+      var w = e.target.closest && e.target.closest(".shot.zoomable");
+      if (box.hidden) {
+        if (w && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); open(w.querySelector("img")); }
+        return;
+      }
+      if (e.key === "Escape") close();
+      else if (e.key === "ArrowRight" && list.length > 1) step(1);
+      else if (e.key === "ArrowLeft" && list.length > 1) step(-1);
+      else if (e.key === "Tab") {
+        var f = Array.prototype.filter.call(box.querySelectorAll("button"), function (b) { return !b.hidden; });
+        var k = f.indexOf(document.activeElement);
+        e.preventDefault();
+        f[(k + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+      }
+    });
+    bClose.addEventListener("click", close);
+    bPrev.addEventListener("click", function () { step(-1); });
+    bNext.addEventListener("click", function () { step(1); });
+    box.addEventListener("click", function (e) { if (e.target === box || e.target.classList.contains("lb-stage")) close(); });
+
+    // Swipe on touch screens (single finger only, so pinch-zoom still works)
+    var x0 = null;
+    box.addEventListener("touchstart", function (e) { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+    box.addEventListener("touchend", function (e) {
+      if (x0 === null || list.length < 2) return;
+      var dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
+    });
+  })();
 })();
