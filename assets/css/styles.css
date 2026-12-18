@@ -709,6 +709,5 @@ html.lb-lock, html.lb-lock body { overflow: hidden; }
   .bento-label { font-size: 12px; top: 18px; left: 20px; }
   .bento-big .bento-label { font-size: 12px; top: 18px; left: 20px; }
   .bento-tile.zoomable::after { display: none; }
-  .bento-big { order: 1; }
-  .bento-tile:nth-child(n+5) { order: 2; }
+  .bento-tile { order: var(--o, 0); }
 }
