@@ -133,6 +133,7 @@
       lastFocus = document.activeElement;
       labels(); show();
       box.hidden = false;
+      box.querySelector(".lb-stage").scrollLeft = 0;
       document.documentElement.classList.add("lb-lock");
       bClose.focus();
     }
