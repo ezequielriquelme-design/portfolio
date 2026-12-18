@@ -659,3 +659,8 @@ html.lb-lock, html.lb-lock body { overflow: hidden; }
 
 @media (max-width: 380px) { .hero-sub { font-size: 15px; } }
 @media (max-width: 767px) { .br-desk { display: none; } }
+
+.avail-link { display: inline-block; color: var(--ink); text-decoration: none; margin-bottom: 2px; }
+.avail-link:hover span[lang] { text-decoration: underline; text-underline-offset: 3px; }
+.avail-arrow { display: inline-block; margin-left: 4px; transition: transform .2s ease; }
+.avail-link:hover .avail-arrow { transform: translateX(3px); }
