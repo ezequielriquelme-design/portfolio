@@ -119,7 +119,7 @@
     }
     function show() {
       var src = list[i];
-      img.src = src.currentSrc || src.src;
+      img.src = src.getAttribute("data-full") ? new URL(src.getAttribute("data-full"), location.href).href : (src.currentSrc || src.src);
       img.alt = src.getAttribute("alt") || "";
       cap.textContent = img.alt;
       count.textContent = list.length > 1 ? (i + 1) + " / " + list.length : "";
