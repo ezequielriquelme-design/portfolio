@@ -121,6 +121,9 @@
       var src = list[i];
       img.src = src.getAttribute("data-full") ? new URL(src.getAttribute("data-full"), location.href).href : (src.currentSrc || src.src);
       img.alt = src.getAttribute("alt") || "";
+      var ratio = (src.naturalWidth || src.width) / (src.naturalHeight || src.height || 1);
+      box.classList.toggle("lb-wide", ratio > 2.2);
+      var stage = box.querySelector(".lb-stage"); stage.scrollLeft = 0;
       cap.textContent = img.alt;
       count.textContent = list.length > 1 ? (i + 1) + " / " + list.length : "";
       bPrev.hidden = bNext.hidden = list.length < 2;
@@ -168,6 +171,17 @@
     bPrev.addEventListener("click", function () { step(-1); });
     bNext.addEventListener("click", function () { step(1); });
     box.addEventListener("click", function (e) { if (e.target === box || e.target.classList.contains("lb-stage")) close(); });
+
+    // Wide images: mouse wheel scrolls sideways, and the image can be dragged
+    var stageEl = box.querySelector(".lb-stage");
+    stageEl.addEventListener("wheel", function (e) {
+      if (!box.classList.contains("lb-wide") || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      e.preventDefault(); stageEl.scrollLeft += e.deltaY;
+    }, { passive: false });
+    var dragX = null, startLeft = 0;
+    stageEl.addEventListener("mousedown", function (e) { if (!box.classList.contains("lb-wide")) return; dragX = e.clientX; startLeft = stageEl.scrollLeft; stageEl.classList.add("dragging"); e.preventDefault(); });
+    window.addEventListener("mousemove", function (e) { if (dragX !== null) stageEl.scrollLeft = startLeft - (e.clientX - dragX); });
+    window.addEventListener("mouseup", function () { dragX = null; stageEl.classList.remove("dragging"); });
 
     // Swipe on touch screens (single finger only, so pinch-zoom still works)
     var x0 = null;
