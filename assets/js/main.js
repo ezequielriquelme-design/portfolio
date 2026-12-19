@@ -84,7 +84,7 @@
       es: { open: "Ampliar imagen", close: "Cerrar", prev: "Imagen anterior", next: "Imagen siguiente", dialog: "Visor de imágenes" }
     };
     function t(k) { return (T[root.getAttribute("lang")] || T.en)[k]; }
-    function items() { return Array.prototype.slice.call(document.querySelectorAll(".shot img")); }
+    function items() { return Array.prototype.slice.call(document.querySelectorAll(".shot img")).filter(function (el) { return el.offsetParent !== null; }); }
     if (!items().length) return;
 
     var box = document.createElement("div");
