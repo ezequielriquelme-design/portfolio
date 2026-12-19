@@ -729,3 +729,64 @@ html.lb-lock, html.lb-lock body { overflow: hidden; }
 /* Zoom: phone screens get an outline and shadow so they don't melt into the light background */
 .lightbox.lb-phone .lb-img { background: none; border: 0; border-radius: 0;
   filter: drop-shadow(0 0 1px rgba(0,0,0,.45)) drop-shadow(0 24px 48px rgba(0,0,0,.18)); }
+
+/* =========================================================
+   Motion (subtle): page entrance, scroll reveal,
+   hover micro-interactions and page transitions.
+   Everything sits inside prefers-reduced-motion: no-preference,
+   so people who ask for less motion get the static site.
+   ========================================================= */
+@keyframes m-up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes m-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes m-panel { from { transform: scaleX(.92); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes m-breathe { 0%, 100% { box-shadow: 0 0 0 4px rgba(34,165,91,.15); } 50% { box-shadow: 0 0 0 7px rgba(34,165,91,.06); } }
+@keyframes m-bob { 0%, 100% { transform: none; } 50% { transform: translateY(5px); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* 1. Entrance: first screen of each page settles in once, top to bottom */
+  .hero-panel { transform-origin: right center; animation: m-panel 1s cubic-bezier(.2,.7,.2,1) both; }
+  .hero-role,
+  .hero h1,
+  .hero-sub,
+  .hero-bottom > div,
+  .cs-top > *,
+  .page-top > .wrap > .label,
+  .page-top .about-head { animation: m-up .8s cubic-bezier(.2,.7,.2,1) both; }
+  .hero h1 { animation-delay: .08s; }
+  .hero-sub { animation-delay: .18s; }
+  .hero-bottom > div { animation-name: m-fade; animation-delay: .4s; }
+  .hero-bottom > div + div { animation-delay: .48s; }
+  .cs-top > :nth-child(2) { animation-delay: .06s; }
+  .cs-top > :nth-child(3) { animation-delay: .12s; }
+  .cs-top > :nth-child(4) { animation-delay: .18s; }
+  .cs-top > :nth-child(5) { animation-delay: .26s; }
+  .cs-top > :nth-child(6) { animation-delay: .34s; }
+  .page-top .about-head { animation-delay: .08s; }
+  .cs-arrow { animation: m-bob 1.4s ease-in-out 1.2s 2; }
+
+  /* 2. Scroll reveal: blocks rise 16px and fade in as they enter the screen (classes added by main.js) */
+  .m-r:not(.m-in) { opacity: 0; }
+  .m-r.m-in { animation: m-up .7s cubic-bezier(.2,.7,.2,1) backwards; animation-delay: var(--m-d, 0s); }
+
+  /* 3. Micro-interactions on hover */
+  .status-dot { animation: m-breathe 2.8s ease-in-out infinite; }
+  .pill span[aria-hidden], .back span[aria-hidden] { display: inline-block; transition: transform .2s ease; }
+  .pill:hover span[aria-hidden] { transform: translateX(3px); }
+  .back:hover span[aria-hidden] { transform: translateX(-3px); }
+  .card .card-title .sub { transition: color .25s ease; }
+  .card:hover .card-title .sub { color: var(--blue); }
+  .card:hover .cover img { transform: scale(1.03); }
+  @media (min-width: 768px) {
+    .nav-links a {
+      padding-bottom: 3px;
+      background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+      transition: color .2s, background-size .3s cubic-bezier(.2,.7,.2,1);
+    }
+    .nav-links a:hover, .nav-links a[aria-current="page"] { background-size: 100% 1px; }
+  }
+
+  /* 4. Page transitions: a soft cross-fade between pages (Chrome, Edge, Safari 18.2+; others just navigate) */
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: m-fade .22s ease reverse both; }
+  ::view-transition-new(root) { animation: m-up .38s cubic-bezier(.2,.7,.2,1) both; }
+}

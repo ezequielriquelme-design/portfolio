@@ -258,3 +258,28 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   })();
 })();
+// Scroll reveal: tag blocks below the first screen and fade them in as they enter the viewport
+(function () {
+  if (!("IntersectionObserver" in window)) return;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var SEL = [
+    ".sec-head", ".work-list > article", ".section .h2", ".about-grid > *", ".rows > li",
+    ".clients", ".exp-list > li", ".cs-block .label", ".cs-h2", ".cs-lead", ".cs-p",
+    ".shot", ".ba > *", ".gallery > *", ".next", ".wordmark"
+  ].join(",");
+  var els = Array.prototype.filter.call(document.querySelectorAll(SEL), function (el) {
+    return !el.closest(".hero, .cs-top, .lightbox") && !el.parentNode.closest(".m-r");
+  });
+  if (!els.length) return;
+  els.forEach(function (el) { el.classList.add("m-r"); });
+  var io = new IntersectionObserver(function (entries) {
+    var n = 0;
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.style.setProperty("--m-d", Math.min(n++, 4) * 0.08 + "s");
+      e.target.classList.add("m-in");
+      io.unobserve(e.target);
+    });
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+  els.forEach(function (el) { io.observe(el); });
+})();
