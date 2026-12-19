@@ -725,12 +725,6 @@ html.lb-lock, html.lb-lock body { overflow: hidden; }
 .g-tile .bento-label { display: none; }
 .g-tile.zoomable::after { top: auto; bottom: 12px; z-index: 2; }
 @media (max-width: 991px) { .gallery { grid-template-columns: repeat(2, 1fr); } }
-/* Mobile: the bento gallery is replaced by 4 grouped images (3 screens each) */
-.ms-groups { display: none; }
-@media (max-width: 767px) {
-  .gallery { display: none; }
-  .ms-groups { display: grid; }
-}
 
 /* Zoom: phone screens get an outline and shadow so they don't melt into the light background */
 .lightbox.lb-phone .lb-img { background: none; border: 0; border-radius: 0;
