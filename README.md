@@ -29,7 +29,7 @@ The EN/ES selector shows one language and remembers the choice in the browser. E
 
 - **Text:** edit the `lang="en"` and `lang="es"` spans in the HTML file.
 - **Images:** replace the file in `assets/img/` with one of the same name (WebP, 2400×1224 for covers).
-- **Key screens:** the gray boxes in each case study (`<div class="shot">`) are placeholders. Put an image inside, e.g. `<div class="shot"><img src="/assets/img/my-screen.webp" alt="..."></div>`.
+- **Key screens:** each case study shows its screens inside `<div class="shot">` boxes. `src` points to a smaller `-1600.webp` copy and `data-full` to the full-size file, which opens in the lightbox when the screen is clicked, e.g. `<div class="shot"><img src="../../assets/img/my-screen-1600.webp" data-full="../../assets/img/my-screen.webp" alt="..."></div>`.
 
 ## Deploy
 
