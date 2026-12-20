@@ -7,7 +7,7 @@ Personal portfolio for **ezequielriquelme.com**. Plain HTML, CSS and a little Ja
 ```
 index.html                      Home
 about/index.html                About me
-work/<project>/index.html       Case studies (4)
+work/<project>/index.html       Case studies (5)
 404.html                        Not found page
 assets/css/styles.css           All styles (desktop, tablet ≤991px, mobile ≤767px)
 assets/js/main.js               Language switch (EN/ES) and mobile menu
