@@ -353,7 +353,7 @@ html[lang="es"] .lang-menu::before { content: "Idioma"; }
   padding: 16px 0; border-bottom: 1px solid var(--line);
 }
 .fact dt { font-size: 9px; letter-spacing: 0.12em; color: #444; text-transform: uppercase; }
-.fact dd { font-size: 14px; }
+.fact dd { font-size: 14px; text-align: right; }
 .more { display: block; text-align: right; margin-top: 32px; }
 
 @media (max-width: 991px) {
