@@ -217,18 +217,6 @@ html[lang="es"] .lang-menu::before { content: "Idioma"; }
   letter-spacing: -0.02em;
 }
 .hero-sub .muted { color: var(--gray); }
-.hero-bottom {
-  display: grid;
-  grid-template-columns: 33% 1fr;
-  align-items: end;
-  margin-top: 120px;
-  font-size: 13px;
-  line-height: 1.5;
-}
-.hero-bottom .muted { color: var(--gray); max-width: 250px; }
-.hero-bottom .label { margin-bottom: 8px; }
-.hero-bottom p { margin: 0; }
-.hero-avail { padding-left: 45px; }
 .hero-role { margin-bottom: 24px; }
 .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 72px; }
 .btn {
@@ -240,7 +228,6 @@ html[lang="es"] .lang-menu::before { content: "Idioma"; }
 .btn-dark:hover { background: #000; }
 .btn-line { border: 1px solid var(--ink); color: var(--ink); }
 .btn-line:hover { background: var(--ink); color: #fff; }
-.status-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #22a55b; margin-right: 8px; vertical-align: 1px; box-shadow: 0 0 0 4px rgba(34,165,91,.15); }
 
 @media (max-width: 991px) {
   .hero-inner { min-height: 600px; padding-top: 160px; }
@@ -251,8 +238,6 @@ html[lang="es"] .lang-menu::before { content: "Idioma"; }
   .hero-inner { min-height: 446px; padding-top: 112px; padding-bottom: 24px; }
   .hero h1 { font-size: 56px; }
   .hero-sub { margin-top: 32px; font-size: 16px; line-height: 1.35; max-width: none; }
-  .hero-bottom { grid-template-columns: 1fr; gap: 24px; align-items: start; margin-top: 56px; }
-  .hero-avail { padding-left: 0; }
   .hero-ctas { margin-top: 28px; }
   .btn { padding: 12px 20px; font-size: 13px; }
 }
@@ -660,10 +645,6 @@ html.lb-lock, html.lb-lock body { overflow: hidden; }
 @media (max-width: 380px) { .hero-sub { font-size: 15px; } }
 @media (max-width: 767px) { .br-desk { display: none; } }
 
-.avail-link { display: inline-block; color: var(--ink); text-decoration: none; margin-bottom: 2px; }
-.avail-link:hover span[lang] { text-decoration: underline; text-underline-offset: 3px; }
-.avail-arrow { display: inline-block; margin-left: 4px; transition: transform .2s ease; }
-.avail-link:hover .avail-arrow { transform: translateX(3px); }
 .shots .shot-wide { grid-column: 1 / -1; }
 .shots .shot-wide:has(img) { aspect-ratio: auto; }
 .shots .shot-wide img { height: auto; display: block; }
@@ -739,7 +720,6 @@ html.lb-lock, html.lb-lock body { overflow: hidden; }
 @keyframes m-up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 @keyframes m-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes m-panel { from { transform: scaleX(.92); opacity: 0; } to { transform: none; opacity: 1; } }
-@keyframes m-breathe { 0%, 100% { box-shadow: 0 0 0 4px rgba(34,165,91,.15); } 50% { box-shadow: 0 0 0 7px rgba(34,165,91,.06); } }
 @keyframes m-bob { 0%, 100% { transform: none; } 50% { transform: translateY(5px); } }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -748,14 +728,11 @@ html.lb-lock, html.lb-lock body { overflow: hidden; }
   .hero-role,
   .hero h1,
   .hero-sub,
-  .hero-bottom > div,
   .cs-top > *,
   .page-top > .wrap > .label,
   .page-top .about-head { animation: m-up .8s cubic-bezier(.2,.7,.2,1) both; }
   .hero h1 { animation-delay: .08s; }
   .hero-sub { animation-delay: .18s; }
-  .hero-bottom > div { animation-name: m-fade; animation-delay: .4s; }
-  .hero-bottom > div + div { animation-delay: .48s; }
   .cs-top > :nth-child(2) { animation-delay: .06s; }
   .cs-top > :nth-child(3) { animation-delay: .12s; }
   .cs-top > :nth-child(4) { animation-delay: .18s; }
@@ -769,7 +746,6 @@ html.lb-lock, html.lb-lock body { overflow: hidden; }
   .m-r.m-in { animation: m-up .7s cubic-bezier(.2,.7,.2,1) backwards; animation-delay: var(--m-d, 0s); }
 
   /* 3. Micro-interactions on hover */
-  .status-dot { animation: m-breathe 2.8s ease-in-out infinite; }
   .pill span[aria-hidden], .back span[aria-hidden] { display: inline-block; transition: transform .2s ease; }
   .pill:hover span[aria-hidden] { transform: translateX(3px); }
   .back:hover span[aria-hidden] { transform: translateX(-3px); }
